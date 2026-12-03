@@ -1,0 +1,31 @@
+id_ubicacion;direccion;referencia
+1;Av. Arequipa 1234, Lince;Frente al parque
+2;Av. Javier Prado Este 2450, San Borja;Al lado de la farmacia
+3;Av. Aviación 3150, San Borja;Entrada principal
+4;Av. Angamos Este 1550, Surquillo;Junto al paradero
+5;Av. República de Panamá 4100, Surquillo;Portón gris
+6;Av. Benavides 1850, Miraflores;Esquina con semáforo
+7;Av. José Larco 780, Miraflores;Frente a la cafetería
+8;Av. Pardo 560, Miraflores;Ingreso por la puerta lateral
+9;Av. Santa Cruz 920, Miraflores;Edificio con fachada de vidrio
+10;Av. El Sol Oeste 310, Barranco;Frente a la plaza
+11;Av. Grau 650, Barranco;Junto a la panadería
+12;Av. Bolognesi 420, Barranco;Puerta azul
+13;Av. Caminos del Inca 1400, Santiago de Surco;Al lado del minimarket
+14;Av. Primavera 980, Santiago de Surco;Entrada del estacionamiento
+15;Av. Velasco Astete 1520, Santiago de Surco;Frente a la losa deportiva
+16;Av. La Molina 1750, La Molina;Junto a la estación de servicio
+17;Av. Raúl Ferrero 1250, La Molina;Ingreso por la rampa
+18;Av. Flora Tristán 610, La Molina;Frente al colegio
+19;Av. Salaverry 2100, Jesús María;Puerta principal del edificio
+20;Av. Brasil 1650, Jesús María;Junto al cruce peatonal
+21;Av. Cuba 740, Jesús María;Edificio con reja blanca
+22;Av. Sucre 1050, Pueblo Libre;Al lado de la librería
+23;Av. Bolívar 1360, Pueblo Libre;A media cuadra del mercado
+24;Av. La Marina 2400, San Miguel;Ingreso por el estacionamiento
+25;Av. Universitaria 890, San Miguel;Frente al paradero
+26;Av. Pershing 380, Magdalena del Mar;Junto al cajero automático
+27;Av. Javier Prado Oeste 950, Magdalena del Mar;Puerta de madera
+28;Av. Dos de Mayo 1150, San Isidro;
+29;Av. Camino Real 730, San Isidro;
+30;Av. Petit Thouars 1980, Lince;

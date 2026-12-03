@@ -1,4 +1,4 @@
-package aplicativotaxi;
+package aplicativotaxi.chofer;
 
 import aplicativotaxi.enums.TipoVehiculo;
 
@@ -7,6 +7,7 @@ import aplicativotaxi.enums.TipoVehiculo;
  * @author Jordan Arroyo
  */
 public class Vehiculo {
+    
     private String placa;
     private String choferCodigo;
     private String marca;

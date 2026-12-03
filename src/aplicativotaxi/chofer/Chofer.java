@@ -8,7 +8,7 @@ import aplicativotaxi.enums.RolUsuarios;
  * @author Jordan Arroyop
  */
 public class Chofer extends Usuario {
-
+    private Vehiculo vehiculo;
     private boolean disponible;
     private Double calificacion;
 
@@ -17,26 +17,8 @@ public class Chofer extends Usuario {
         this.disponible = disponible;
         this.calificacion = calificacion;
     }
+
     
-    public void iniciarViaje(){
-    
-    }
-    
-    public void finalizarViaje(){
-    
-    }
-    
-    public Chofer buscarChofer(){
-        return null;
-    }
-    
-    public void registrarPago(){
-    
-    }
-    
-    public void eliminarViaje() {
-    
-    }
 
     public boolean isDisponible() {
         return disponible;
@@ -53,8 +35,13 @@ public class Chofer extends Usuario {
     public void setCalificacion(Double calificacion) {
         this.calificacion = calificacion;
     }
-    
-    
- 
+
+    public Vehiculo getVehiculo() {
+        return vehiculo;
+    }
+
+    public void setVehiculo(Vehiculo vehiculo) {
+        this.vehiculo = vehiculo;
+    }
    
 }

@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  *
- * @author Oliver Cavsa
+ * @author Jordan Arroyo
  */
 public interface IUbicacionServicio {
         List<Ubicacion>listar();

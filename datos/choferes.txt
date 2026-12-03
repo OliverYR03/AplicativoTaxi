@@ -1,100 +1,101 @@
-C2424;ANA;GARCIA;900100001;ana.garcia.c2424@example.com;true;4.0
-C2425;LUIS;GARCIA;900100002;luis.garcia.c2425@example.com;true;4.1
-C2426;MARIA;GARCIA;900100003;maria.garcia.c2426@example.com;true;4.2
-C2427;CARLOS;GARCIA;900100004;carlos.garcia.c2427@example.com;true;4.3
-C2428;SOFIA;GARCIA;900100005;sofia.garcia.c2428@example.com;true;4.4
-C2429;DIEGO;GARCIA;900100006;diego.garcia.c2429@example.com;true;4.5
-C2430;ELENA;GARCIA;900100007;elena.garcia.c2430@example.com;true;4.6
-C2431;JORGE;GARCIA;900100008;jorge.garcia.c2431@example.com;true;4.7
-C2432;VALERIA;GARCIA;900100009;valeria.garcia.c2432@example.com;true;4.8
-C2433;PABLO;GARCIA;900100010;pablo.garcia.c2433@example.com;true;4.9
-C2434;ANA;TORRES;900100011;ana.torres.c2434@example.com;true;5.0
-C2435;LUIS;TORRES;900100012;luis.torres.c2435@example.com;true;4.0
-C2436;MARIA;TORRES;900100013;maria.torres.c2436@example.com;true;4.1
-C2437;CARLOS;TORRES;900100014;carlos.torres.c2437@example.com;true;4.2
-C2438;SOFIA;TORRES;900100015;sofia.torres.c2438@example.com;true;4.3
-C2439;DIEGO;TORRES;900100016;diego.torres.c2439@example.com;true;4.4
-C2440;ELENA;TORRES;900100017;elena.torres.c2440@example.com;true;4.5
-C2441;JORGE;TORRES;900100018;jorge.torres.c2441@example.com;true;4.6
-C2442;VALERIA;TORRES;900100019;valeria.torres.c2442@example.com;true;4.7
-C2443;PABLO;TORRES;900100020;pablo.torres.c2443@example.com;true;4.8
-C2444;ANA;RAMIREZ;900100021;ana.ramirez.c2444@example.com;true;4.9
-C2445;LUIS;RAMIREZ;900100022;luis.ramirez.c2445@example.com;true;5.0
-C2446;MARIA;RAMIREZ;900100023;maria.ramirez.c2446@example.com;true;4.0
-C2447;CARLOS;RAMIREZ;900100024;carlos.ramirez.c2447@example.com;true;4.1
-C2448;SOFIA;RAMIREZ;900100025;sofia.ramirez.c2448@example.com;true;4.2
-C2449;DIEGO;RAMIREZ;900100026;diego.ramirez.c2449@example.com;true;4.3
-C2450;ELENA;RAMIREZ;900100027;elena.ramirez.c2450@example.com;true;4.4
-C2451;JORGE;RAMIREZ;900100028;jorge.ramirez.c2451@example.com;true;4.5
-C2452;VALERIA;RAMIREZ;900100029;valeria.ramirez.c2452@example.com;true;4.6
-C2453;PABLO;RAMIREZ;900100030;pablo.ramirez.c2453@example.com;true;4.7
-C2454;ANA;FLORES;900100031;ana.flores.c2454@example.com;true;4.8
-C2455;LUIS;FLORES;900100032;luis.flores.c2455@example.com;true;4.9
-C2456;MARIA;FLORES;900100033;maria.flores.c2456@example.com;true;5.0
-C2457;CARLOS;FLORES;900100034;carlos.flores.c2457@example.com;true;4.0
-C2458;SOFIA;FLORES;900100035;sofia.flores.c2458@example.com;true;4.1
-C2459;DIEGO;FLORES;900100036;diego.flores.c2459@example.com;true;4.2
-C2460;ELENA;FLORES;900100037;elena.flores.c2460@example.com;true;4.3
-C2461;JORGE;FLORES;900100038;jorge.flores.c2461@example.com;true;4.4
-C2462;VALERIA;FLORES;900100039;valeria.flores.c2462@example.com;true;4.5
-C2463;PABLO;FLORES;900100040;pablo.flores.c2463@example.com;true;4.6
-C2464;ANA;MENDOZA;900100041;ana.mendoza.c2464@example.com;true;4.7
-C2465;LUIS;MENDOZA;900100042;luis.mendoza.c2465@example.com;true;4.8
-C2466;MARIA;MENDOZA;900100043;maria.mendoza.c2466@example.com;true;4.9
-C2467;CARLOS;MENDOZA;900100044;carlos.mendoza.c2467@example.com;true;5.0
-C2468;SOFIA;MENDOZA;900100045;sofia.mendoza.c2468@example.com;true;4.0
-C2469;DIEGO;MENDOZA;900100046;diego.mendoza.c2469@example.com;true;4.1
-C2470;ELENA;MENDOZA;900100047;elena.mendoza.c2470@example.com;true;4.2
-C2471;JORGE;MENDOZA;900100048;jorge.mendoza.c2471@example.com;true;4.3
-C2472;VALERIA;MENDOZA;900100049;valeria.mendoza.c2472@example.com;true;4.4
-C2473;PABLO;MENDOZA;900100050;pablo.mendoza.c2473@example.com;true;4.5
-C2474;ANA;ROJAS;900100051;ana.rojas.c2474@example.com;true;4.6
-C2475;LUIS;ROJAS;900100052;luis.rojas.c2475@example.com;true;4.7
-C2476;MARIA;ROJAS;900100053;maria.rojas.c2476@example.com;true;4.8
-C2477;CARLOS;ROJAS;900100054;carlos.rojas.c2477@example.com;true;4.9
-C2478;SOFIA;ROJAS;900100055;sofia.rojas.c2478@example.com;true;5.0
-C2479;DIEGO;ROJAS;900100056;diego.rojas.c2479@example.com;true;4.0
-C2480;ELENA;ROJAS;900100057;elena.rojas.c2480@example.com;true;4.1
-C2481;JORGE;ROJAS;900100058;jorge.rojas.c2481@example.com;true;4.2
-C2482;VALERIA;ROJAS;900100059;valeria.rojas.c2482@example.com;true;4.3
-C2483;PABLO;ROJAS;900100060;pablo.rojas.c2483@example.com;true;4.4
-C2484;ANA;CASTRO;900100061;ana.castro.c2484@example.com;true;4.5
-C2485;LUIS;CASTRO;900100062;luis.castro.c2485@example.com;true;4.6
-C2486;MARIA;CASTRO;900100063;maria.castro.c2486@example.com;true;4.7
-C2487;CARLOS;CASTRO;900100064;carlos.castro.c2487@example.com;true;4.8
-C2488;SOFIA;CASTRO;900100065;sofia.castro.c2488@example.com;true;4.9
-C2489;DIEGO;CASTRO;900100066;diego.castro.c2489@example.com;true;5.0
-C2490;ELENA;CASTRO;900100067;elena.castro.c2490@example.com;true;4.0
-C2491;JORGE;CASTRO;900100068;jorge.castro.c2491@example.com;true;4.1
-C2492;VALERIA;CASTRO;900100069;valeria.castro.c2492@example.com;true;4.2
-C2493;PABLO;CASTRO;900100070;pablo.castro.c2493@example.com;true;4.3
-C2494;ANA;VEGA;900100071;ana.vega.c2494@example.com;true;4.4
-C2495;LUIS;VEGA;900100072;luis.vega.c2495@example.com;true;4.5
-C2496;MARIA;VEGA;900100073;maria.vega.c2496@example.com;true;4.6
-C2497;CARLOS;VEGA;900100074;carlos.vega.c2497@example.com;true;4.7
-C2498;SOFIA;VEGA;900100075;sofia.vega.c2498@example.com;true;4.8
-C2499;DIEGO;VEGA;900100076;diego.vega.c2499@example.com;true;4.9
-C2500;ELENA;VEGA;900100077;elena.vega.c2500@example.com;true;5.0
-C2501;JORGE;VEGA;900100078;jorge.vega.c2501@example.com;true;4.0
-C2502;VALERIA;VEGA;900100079;valeria.vega.c2502@example.com;true;4.1
-C2503;PABLO;VEGA;900100080;pablo.vega.c2503@example.com;true;4.2
-C2504;ANA;SALAZAR;900100081;ana.salazar.c2504@example.com;true;4.3
-C2505;LUIS;SALAZAR;900100082;luis.salazar.c2505@example.com;true;4.4
-C2506;MARIA;SALAZAR;900100083;maria.salazar.c2506@example.com;true;4.5
-C2507;CARLOS;SALAZAR;900100084;carlos.salazar.c2507@example.com;true;4.6
-C2508;SOFIA;SALAZAR;900100085;sofia.salazar.c2508@example.com;true;4.7
-C2509;DIEGO;SALAZAR;900100086;diego.salazar.c2509@example.com;true;4.8
-C2510;ELENA;SALAZAR;900100087;elena.salazar.c2510@example.com;true;4.9
-C2511;JORGE;SALAZAR;900100088;jorge.salazar.c2511@example.com;true;5.0
-C2512;VALERIA;SALAZAR;900100089;valeria.salazar.c2512@example.com;true;4.0
-C2513;PABLO;SALAZAR;900100090;pablo.salazar.c2513@example.com;true;4.1
-C2514;ANA;NAVARRO;900100091;ana.navarro.c2514@example.com;true;4.2
-C2515;LUIS;NAVARRO;900100092;luis.navarro.c2515@example.com;true;4.3
-C2516;MARIA;NAVARRO;900100093;maria.navarro.c2516@example.com;true;4.4
-C2517;CARLOS;NAVARRO;900100094;carlos.navarro.c2517@example.com;true;4.5
-C2518;SOFIA;NAVARRO;900100095;sofia.navarro.c2518@example.com;true;4.6
-C2519;DIEGO;NAVARRO;900100096;diego.navarro.c2519@example.com;true;4.7
-C2520;ELENA;NAVARRO;900100097;elena.navarro.c2520@example.com;true;4.8
-C2521;JORGE;NAVARRO;900100098;jorge.navarro.c2521@example.com;true;4.9
-C2522;VALERIA;NAVARRO;900100099;valeria.navarro.c2522@example.com;true;5.0
-C2523;PABLO;NAVARRO;900100100;pablo.navarro.c2523@example.com;true;4.0
+C2425;LUIS;GARCIA;900100002;luis.garcia.c2425@example.com;true;4.1;ABC-123;Toyota;Yaris;Blanco;AUTO
+C2426;MARIA;GARCIA;900100003;maria.garcia.c2426@example.com;true;4.2;BRC426;Toyota;Yaris;Blanco;AUTO
+C2427;CARLOS;GARCIA;900100004;carlos.garcia.c2427@example.com;true;4.3;427LMX;Honda;CB125F;Negro;MOTO
+C2428;SOFIA;GARCIA;900100005;sofia.garcia.c2428@example.com;true;4.4;DGT428;Hyundai;Accent;Plata;AUTO
+C2429;DIEGO;GARCIA;900100006;diego.garcia.c2429@example.com;true;4.5;429RDK;Ford;Ranger;Rojo;CAMIONETA
+C2430;ELENA;GARCIA;900100007;elena.garcia.c2430@example.com;true;4.6;MKP430;Kia;Rio;Azul;AUTO
+C2431;JORGE;GARCIA;900100008;jorge.garcia.c2431@example.com;true;4.7;431JPT;Yamaha;FZ 150;Gris;MOTO
+C2432;VALERIA;GARCIA;900100009;valeria.garcia.c2432@example.com;true;4.8;VRS432;Nissan;Versa;Verde;AUTO
+C2433;PABLO;GARCIA;900100010;pablo.garcia.c2433@example.com;true;4.9;433GFV;Toyota;Hilux;Beige;CAMIONETA
+C2434;ANA;TORRES;900100011;ana.torres.c2434@example.com;true;5.0;JFN434;Suzuki;Swift;Blanco;AUTO
+C2435;LUIS;TORRES;900100012;luis.torres.c2435@example.com;true;4.0;435NCS;Bajaj;Pulsar 150;Negro;MOTO
+C2436;MARIA;TORRES;900100013;maria.torres.c2436@example.com;true;4.1;KLM436;Mazda;Mazda 2;Plata;AUTO
+C2437;CARLOS;TORRES;900100014;carlos.torres.c2437@example.com;true;4.2;437TRV;Mitsubishi;L200;Rojo;CAMIONETA
+C2438;SOFIA;TORRES;900100015;sofia.torres.c2438@example.com;true;4.3;FRS438;Chevrolet;Onix;Azul;AUTO
+C2439;DIEGO;TORRES;900100016;diego.torres.c2439@example.com;true;4.4;439BRC;TVS;Apache 160;Gris;MOTO
+C2440;ELENA;TORRES;900100017;elena.torres.c2440@example.com;true;4.5;LMX440;Volkswagen;Polo;Verde;AUTO
+C2441;JORGE;TORRES;900100018;jorge.torres.c2441@example.com;true;4.6;441DGT;Nissan;Frontier;Beige;CAMIONETA
+C2442;VALERIA;TORRES;900100019;valeria.torres.c2442@example.com;true;4.7;RDK442;Renault;Logan;Blanco;AUTO
+C2443;PABLO;TORRES;900100020;pablo.torres.c2443@example.com;true;4.8;443MKP;Suzuki;GN 125;Negro;MOTO
+C2444;ANA;RAMIREZ;900100021;ana.ramirez.c2444@example.com;true;4.9;JPT444;Kia;Soluto;Plata;AUTO
+C2445;LUIS;RAMIREZ;900100022;luis.ramirez.c2445@example.com;true;5.0;445VRS;Isuzu;D-Max;Rojo;CAMIONETA
+C2446;MARIA;RAMIREZ;900100023;maria.ramirez.c2446@example.com;true;4.0;GFV446;Toyota;Corolla;Azul;AUTO
+C2447;CARLOS;RAMIREZ;900100024;carlos.ramirez.c2447@example.com;true;4.1;447JFN;Toyota;Yaris;Gris;AUTO
+C2448;SOFIA;RAMIREZ;900100025;sofia.ramirez.c2448@example.com;true;4.2;NCS448;Honda;CB125F;Verde;MOTO
+C2449;DIEGO;RAMIREZ;900100026;diego.ramirez.c2449@example.com;true;4.3;449KLM;Hyundai;Accent;Beige;AUTO
+C2450;ELENA;RAMIREZ;900100027;elena.ramirez.c2450@example.com;true;4.4;TRV450;Ford;Ranger;Blanco;CAMIONETA
+C2451;JORGE;RAMIREZ;900100028;jorge.ramirez.c2451@example.com;true;4.5;451FRS;Kia;Rio;Negro;AUTO
+C2452;VALERIA;RAMIREZ;900100029;valeria.ramirez.c2452@example.com;true;4.6;BRC452;Yamaha;FZ 150;Plata;MOTO
+C2453;PABLO;RAMIREZ;900100030;pablo.ramirez.c2453@example.com;true;4.7;453LMX;Nissan;Versa;Rojo;AUTO
+C2454;ANA;FLORES;900100031;ana.flores.c2454@example.com;true;4.8;DGT454;Toyota;Hilux;Azul;CAMIONETA
+C2455;LUIS;FLORES;900100032;luis.flores.c2455@example.com;true;4.9;455RDK;Suzuki;Swift;Gris;AUTO
+C2456;MARIA;FLORES;900100033;maria.flores.c2456@example.com;true;5.0;MKP456;Bajaj;Pulsar 150;Verde;MOTO
+C2457;CARLOS;FLORES;900100034;carlos.flores.c2457@example.com;true;4.0;457JPT;Mazda;Mazda 2;Beige;AUTO
+C2458;SOFIA;FLORES;900100035;sofia.flores.c2458@example.com;true;4.1;VRS458;Mitsubishi;L200;Blanco;CAMIONETA
+C2459;DIEGO;FLORES;900100036;diego.flores.c2459@example.com;true;4.2;459GFV;Chevrolet;Onix;Negro;AUTO
+C2460;ELENA;FLORES;900100037;elena.flores.c2460@example.com;true;4.3;JFN460;TVS;Apache 160;Plata;MOTO
+C2461;JORGE;FLORES;900100038;jorge.flores.c2461@example.com;true;4.4;461NCS;Volkswagen;Polo;Rojo;AUTO
+C2462;VALERIA;FLORES;900100039;valeria.flores.c2462@example.com;true;4.5;KLM462;Nissan;Frontier;Azul;CAMIONETA
+C2463;PABLO;FLORES;900100040;pablo.flores.c2463@example.com;true;4.6;463TRV;Renault;Logan;Gris;AUTO
+C2464;ANA;MENDOZA;900100041;ana.mendoza.c2464@example.com;true;4.7;FRS464;Suzuki;GN 125;Verde;MOTO
+C2465;LUIS;MENDOZA;900100042;luis.mendoza.c2465@example.com;true;4.8;465BRC;Kia;Soluto;Beige;AUTO
+C2466;MARIA;MENDOZA;900100043;maria.mendoza.c2466@example.com;true;4.9;LMX466;Isuzu;D-Max;Blanco;CAMIONETA
+C2468;SOFIA;MENDOZA;900100045;sofia.mendoza.c2468@example.com;true;4.0;467DGT;Toyota;Corolla;Negro;AUTO
+C2469;DIEGO;MENDOZA;900100046;diego.mendoza.c2469@example.com;true;4.1;RDK468;Toyota;Yaris;Plata;AUTO
+C2470;ELENA;MENDOZA;900100047;elena.mendoza.c2470@example.com;true;4.2;469MKP;Honda;CB125F;Rojo;MOTO
+C2471;JORGE;MENDOZA;900100048;jorge.mendoza.c2471@example.com;true;4.3;JPT470;Hyundai;Accent;Azul;AUTO
+C2472;VALERIA;MENDOZA;900100049;valeria.mendoza.c2472@example.com;true;4.4;471VRS;Ford;Ranger;Gris;CAMIONETA
+C2473;PABLO;MENDOZA;900100050;pablo.mendoza.c2473@example.com;true;4.5;GFV472;Kia;Rio;Verde;AUTO
+C2474;ANA;ROJAS;900100051;ana.rojas.c2474@example.com;true;4.6;473JFN;Yamaha;FZ 150;Beige;MOTO
+C2475;LUIS;ROJAS;900100052;luis.rojas.c2475@example.com;true;4.7;NCS474;Nissan;Versa;Blanco;AUTO
+C2476;MARIA;ROJAS;900100053;maria.rojas.c2476@example.com;true;4.8;475KLM;Toyota;Hilux;Negro;CAMIONETA
+C2477;CARLOS;ROJAS;900100054;carlos.rojas.c2477@example.com;true;4.9;TRV476;Suzuki;Swift;Plata;AUTO
+C2478;SOFIA;ROJAS;900100055;sofia.rojas.c2478@example.com;true;5.0;477FRS;Bajaj;Pulsar 150;Rojo;MOTO
+C2479;DIEGO;ROJAS;900100056;diego.rojas.c2479@example.com;true;4.0;BRC478;Mazda;Mazda 2;Azul;AUTO
+C2480;ELENA;ROJAS;900100057;elena.rojas.c2480@example.com;true;4.1;479LMX;Mitsubishi;L200;Gris;CAMIONETA
+C2481;JORGE;ROJAS;900100058;jorge.rojas.c2481@example.com;true;4.2;DGT480;Chevrolet;Onix;Verde;AUTO
+C2482;VALERIA;ROJAS;900100059;valeria.rojas.c2482@example.com;true;4.3;481RDK;TVS;Apache 160;Beige;MOTO
+C2483;PABLO;ROJAS;900100060;pablo.rojas.c2483@example.com;true;4.4;MKP482;Volkswagen;Polo;Blanco;AUTO
+C2484;ANA;CASTRO;900100061;ana.castro.c2484@example.com;true;4.5;483JPT;Nissan;Frontier;Negro;CAMIONETA
+C2485;LUIS;CASTRO;900100062;luis.castro.c2485@example.com;true;4.6;VRS484;Renault;Logan;Plata;AUTO
+C2486;MARIA;CASTRO;900100063;maria.castro.c2486@example.com;true;4.7;485GFV;Suzuki;GN 125;Rojo;MOTO
+C2487;CARLOS;CASTRO;900100064;carlos.castro.c2487@example.com;true;4.8;JFN486;Kia;Soluto;Azul;AUTO
+C2488;SOFIA;CASTRO;900100065;sofia.castro.c2488@example.com;true;4.9;487NCS;Isuzu;D-Max;Gris;CAMIONETA
+C2489;DIEGO;CASTRO;900100066;diego.castro.c2489@example.com;true;5.0;KLM488;Toyota;Corolla;Verde;AUTO
+C2490;ELENA;CASTRO;900100067;elena.castro.c2490@example.com;true;4.0;489TRV;Toyota;Yaris;Beige;AUTO
+C2491;JORGE;CASTRO;900100068;jorge.castro.c2491@example.com;true;4.1;FRS490;Honda;CB125F;Blanco;MOTO
+C2492;VALERIA;CASTRO;900100069;valeria.castro.c2492@example.com;true;4.2;491BRC;Hyundai;Accent;Negro;AUTO
+C2493;PABLO;CASTRO;900100070;pablo.castro.c2493@example.com;true;4.3;LMX492;Ford;Ranger;Plata;CAMIONETA
+C2494;ANA;VEGA;900100071;ana.vega.c2494@example.com;true;4.4;493DGT;Kia;Rio;Rojo;AUTO
+C2495;LUIS;VEGA;900100072;luis.vega.c2495@example.com;true;4.5;RDK494;Yamaha;FZ 150;Azul;MOTO
+C2496;MARIA;VEGA;900100073;maria.vega.c2496@example.com;true;4.6;495MKP;Nissan;Versa;Gris;AUTO
+C2497;CARLOS;VEGA;900100074;carlos.vega.c2497@example.com;true;4.7;JPT496;Toyota;Hilux;Verde;CAMIONETA
+C2498;SOFIA;VEGA;900100075;sofia.vega.c2498@example.com;true;4.8;497VRS;Suzuki;Swift;Beige;AUTO
+C2499;DIEGO;VEGA;900100076;diego.vega.c2499@example.com;true;4.9;GFV498;Bajaj;Pulsar 150;Blanco;MOTO
+C2500;ELENA;VEGA;900100077;elena.vega.c2500@example.com;true;5.0;499JFN;Mazda;Mazda 2;Negro;AUTO
+C2501;JORGE;VEGA;900100078;jorge.vega.c2501@example.com;true;4.0;NCS500;Mitsubishi;L200;Plata;CAMIONETA
+C2502;VALERIA;VEGA;900100079;valeria.vega.c2502@example.com;true;4.1;501KLM;Chevrolet;Onix;Rojo;AUTO
+C2503;PABLO;VEGA;900100080;pablo.vega.c2503@example.com;true;4.2;TRV502;TVS;Apache 160;Azul;MOTO
+C2504;ANA;SALAZAR;900100081;ana.salazar.c2504@example.com;true;4.3;503FRS;Volkswagen;Polo;Gris;AUTO
+C2505;LUIS;SALAZAR;900100082;luis.salazar.c2505@example.com;true;4.4;BRC504;Nissan;Frontier;Verde;CAMIONETA
+C2506;MARIA;SALAZAR;900100083;maria.salazar.c2506@example.com;true;4.5;505LMX;Renault;Logan;Beige;AUTO
+C2507;CARLOS;SALAZAR;900100084;carlos.salazar.c2507@example.com;true;4.6;DGT506;Suzuki;GN 125;Blanco;MOTO
+C2508;SOFIA;SALAZAR;900100085;sofia.salazar.c2508@example.com;true;4.7;507RDK;Kia;Soluto;Negro;AUTO
+C2509;DIEGO;SALAZAR;900100086;diego.salazar.c2509@example.com;true;4.8;MKP508;Isuzu;D-Max;Plata;CAMIONETA
+C2510;ELENA;SALAZAR;900100087;elena.salazar.c2510@example.com;true;4.9;509JPT;Toyota;Corolla;Rojo;AUTO
+C2511;JORGE;SALAZAR;900100088;jorge.salazar.c2511@example.com;true;5.0;VRS510;Toyota;Yaris;Azul;AUTO
+C2512;VALERIA;SALAZAR;900100089;valeria.salazar.c2512@example.com;true;4.0;511GFV;Honda;CB125F;Gris;MOTO
+C2513;PABLO;SALAZAR;900100090;pablo.salazar.c2513@example.com;true;4.1;JFN512;Hyundai;Accent;Verde;AUTO
+C2514;ANA;NAVARRO;900100091;ana.navarro.c2514@example.com;true;4.2;513NCS;Ford;Ranger;Beige;CAMIONETA
+C2515;LUIS;NAVARRO;900100092;luis.navarro.c2515@example.com;true;4.3;KLM514;Kia;Rio;Blanco;AUTO
+C2516;MARIA;NAVARRO;900100093;maria.navarro.c2516@example.com;true;4.4;515TRV;Yamaha;FZ 150;Negro;MOTO
+C2517;CARLOS;NAVARRO;900100094;carlos.navarro.c2517@example.com;true;4.5;FRS516;Nissan;Versa;Plata;AUTO
+C2518;SOFIA;NAVARRO;900100095;sofia.navarro.c2518@example.com;true;4.6;517BRC;Toyota;Hilux;Rojo;CAMIONETA
+C2519;DIEGO;NAVARRO;900100096;diego.navarro.c2519@example.com;true;4.7;LMX518;Suzuki;Swift;Azul;AUTO
+C2520;ELENA;NAVARRO;900100097;elena.navarro.c2520@example.com;true;4.8;519DGT;Bajaj;Pulsar 150;Gris;MOTO
+C2521;JORGE;NAVARRO;900100098;jorge.navarro.c2521@example.com;true;4.9;RDK520;Mazda;Mazda 2;Verde;AUTO
+C2522;VALERIA;NAVARRO;900100099;valeria.navarro.c2522@example.com;true;5.0;521MKP;Mitsubishi;L200;Beige;CAMIONETA
+C2523;PABLO;NAVARRO;900100100;pablo.navarro.c2523@example.com;true;4.0;JPT522;Chevrolet;Onix;Blanco;AUTO
+U24260080;OLIVER;YNFANTAS;94205560;PERRITO;true;5.0;2010RD;REZZIO;REXTOR;NEGRO;MOTO
+U2426PE;JESSY;ARROYO;933923912;arroyo@jessy.com;true;5.0;GFV524;TVS;Apache 160;Negro;MOTO
+USEXO;SEXO;SEX;SEX;SEX;true;5.0;B45W23;KAWASAKI;RED3;RED;MOTO
