@@ -2,16 +2,15 @@ package aplicativotaxi.oferta;
 
 import aplicativotaxi.chofer.Chofer;
 import aplicativotaxi.chofer.ChoferServicio;
+import aplicativotaxi.enums.EstadoOferta;
 import aplicativotaxi.enums.EstadoViaje;
 import aplicativotaxi.pasajero.PasajeroServicio;
 import aplicativotaxi.records.OpcionUsuario;
 import aplicativotaxi.records.OpcionViajes;
-import aplicativotaxi.ubicacion.Ubicacion;
 import aplicativotaxi.viajes.IViajeServicio;
 import aplicativotaxi.viajes.Viajes;
 import aplicativotaxi.viajes.ViajesServicio;
 import java.math.BigDecimal;
-import java.util.Comparator;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -20,71 +19,90 @@ import javax.swing.table.DefaultTableModel;
  * @author Oliver Cavsa
  */
 public class FrmOferta extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmOferta.class.getName());
-    private final PasajeroServicio pasajeroServicio = new PasajeroServicio();
     private final IViajeServicio viajesServicio
             = new ViajesServicio();
     private ChoferServicio choferServicio = new ChoferServicio();
     private OfertaServicio ofertaServicio = new OfertaServicio();
+    private OpcionViajes viajeActivo;
+    private boolean recargandoCombos;
+
     /**
      * Creates new form FrmOferta
      */
-    
     public FrmOferta() {
         initComponents();
+
         cargarOfertas();
         cargarCombos();
     }
-    
-    
-    
-   private void cargarCombos() {
-    OpcionViajes previo = (OpcionViajes) cboViajes.getSelectedItem();
-    int idPrevio = previo == null ? -1 : previo.id();
 
-    viajesServicio.recargar();
-    choferServicio = new ChoferServicio();
+    private void cargarCombos() {
+        int idActivo = viajeActivo == null ? -1 : viajeActivo.id();
 
-    cboViajes.removeAllItems();
-    for (Viajes viaje : viajesServicio.listar()) {
-        cboViajes.addItem(new OpcionViajes(
-                viaje.getId(), viaje.getOrigen(), viaje.getDestino(), viaje.getEstado()));
-    }
-    cboViajes.setSelectedIndex(-1);
-    for (int i = 0; i < cboViajes.getItemCount(); i++) {
-        if (cboViajes.getItemAt(i).id() == idPrevio) {
-            cboViajes.setSelectedIndex(i);
-            break;
+        recargandoCombos = true;
+        try {
+            viajesServicio.recargar();
+
+            cboViajes.removeAllItems();
+            viajeActivo = null;
+
+            for (Viajes viaje : viajesServicio.listar()) {
+                EstadoViaje estado = viaje.getEstado();
+
+                if (estado == EstadoViaje.PENDIENTE || estado == EstadoViaje.OFERTADO) {
+                    OpcionViajes opcion = new OpcionViajes(
+                            viaje.getId(), viaje.getOrigen(), viaje.getDestino(), estado);
+
+                    cboViajes.addItem(opcion);
+
+                    if (opcion.id() == idActivo) {
+                        viajeActivo = opcion;
+                    }
+                }
+            }
+
+            cboViajes.setSelectedItem(viajeActivo);
+
+            cboChofer.removeAllItems();
+            for (Chofer chofer : choferServicio.buscarPorEstado(true)) {
+                cboChofer.addItem(new OpcionUsuario(
+                        chofer.getCodigo(), chofer.getNombres()));
+            }
+            cboChofer.setSelectedIndex(-1);
+        } finally {
+            recargandoCombos = false;
         }
-    }
 
-    cboChofer.removeAllItems();
-    for (Chofer chofer : choferServicio.ordenarPorEstado(true)) {
-        cboChofer.addItem(new OpcionUsuario(
-        chofer.getCodigo(), chofer.getNombres()));
-           }
-    cboChofer.setSelectedIndex(-1);
-}
+        cargarOfertas();
+    }
 
     private void cargarOfertas() {
         DefaultTableModel modelo = (DefaultTableModel) tblOfertas.getModel();
         modelo.setRowCount(0);
 
-       OpcionViajes seleccion = (OpcionViajes) cboViajes.getSelectedItem();
-            if (seleccion == null) {
-                return;
-            }
+        OpcionViajes seleccion = viajeActivo;
 
-       String filtro = String.valueOf(cboFiltrarEstado.getSelectedItem());
-       ofertaServicio.listarPorViaje(seleccion.id()).stream()
-                .filter(o -> "Todos".equalsIgnoreCase(filtro)
-                        || o.getEstado().name().equalsIgnoreCase(filtro))
+        if (seleccion == null) {
+            return;
+        }
+        javax.swing.border.TitledBorder borde
+                = (javax.swing.border.TitledBorder) jPanel2.getBorder();
+
+        borde.setTitle(seleccion == null
+                ? "Ofertas del viaje"
+                : "Ofertas del viaje #" + seleccion.id());
+
+        jPanel2.repaint();
+        ofertaServicio.listarPorViaje(seleccion.id()).stream()
+                .filter(o -> o.getEstado() == EstadoOferta.PENDIENTE)
                 .forEach(oferta -> modelo.addRow(new Object[]{
-                    oferta.getId(), oferta.getChofer().getNombres(),
-                    oferta.getMonto(), oferta.getEstado(), oferta.getFecha()
-                }));
+            oferta.getId(), oferta.getChofer().getNombres(),
+            oferta.getMonto(), oferta.getEstado(), oferta.getFecha()
+        }));
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -106,10 +124,8 @@ public class FrmOferta extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblOfertas = new javax.swing.JTable();
-        lblFiltrarEstado = new javax.swing.JLabel();
-        cboFiltrarEstado = new javax.swing.JComboBox<>();
-        btnLimpiar = new javax.swing.JButton();
         btnAceptarOferta = new javax.swing.JButton();
+        btnHistorial = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -182,7 +198,7 @@ public class FrmOferta extends javax.swing.JFrame {
                 .addContainerGap(86, Short.MAX_VALUE))
         );
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ofertas del viaje #          ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("sansserif", 1, 24))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ofertas  ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("sansserif", 1, 24))); // NOI18N
 
         tblOfertas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -199,20 +215,17 @@ public class FrmOferta extends javax.swing.JFrame {
             tblOfertas.getColumnModel().getColumn(0).setMaxWidth(60);
         }
 
-        lblFiltrarEstado.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
-        lblFiltrarEstado.setText("Filtrar por estado");
-
-        cboFiltrarEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Pendiente", "Aceptada", "Rechazada", "Ignorada" }));
-        cboFiltrarEstado.addActionListener(this::cboFiltrarEstadoActionPerformed);
-
-        btnLimpiar.setText("Limpiar");
-        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
-
         btnAceptarOferta.setBackground(new java.awt.Color(0, 51, 51));
         btnAceptarOferta.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
         btnAceptarOferta.setForeground(new java.awt.Color(255, 255, 255));
         btnAceptarOferta.setText("Aceptar oferta (asignar chofer)");
         btnAceptarOferta.addActionListener(this::btnAceptarOfertaActionPerformed);
+
+        btnHistorial.setBackground(new java.awt.Color(0, 51, 51));
+        btnHistorial.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnHistorial.setForeground(new java.awt.Color(255, 255, 255));
+        btnHistorial.setText("Historial");
+        btnHistorial.addActionListener(this::btnHistorialActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -223,34 +236,29 @@ public class FrmOferta extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(lblFiltrarEstado)
-                        .addGap(18, 18, 18)
-                        .addComponent(cboFiltrarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(232, 232, 232)
+                        .addGap(680, 680, 680)
                         .addComponent(btnAceptarOferta, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                        .addGap(27, 27, 27)
+                        .addComponent(btnHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(67, 67, 67)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
+                .addGap(34, 34, 34)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblFiltrarEstado)
-                    .addComponent(cboFiltrarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAceptarOferta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(18, Short.MAX_VALUE))
+                    .addComponent(btnAceptarOferta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblOfertas, javax.swing.GroupLayout.DEFAULT_SIZE, 1154, Short.MAX_VALUE)
+            .addComponent(lblOfertas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -277,7 +285,7 @@ public class FrmOferta extends javax.swing.JFrame {
     }//GEN-LAST:event_txtMontoActionPerformed
 
     private void btnCrearOfertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearOfertaActionPerformed
-        OpcionViajes seleccion = (OpcionViajes) cboViajes.getSelectedItem();
+        OpcionViajes seleccion = viajeActivo;
         OpcionUsuario opcionChofer = (OpcionUsuario) cboChofer.getSelectedItem();
 
         if (opcionChofer == null) {
@@ -295,8 +303,8 @@ public class FrmOferta extends javax.swing.JFrame {
             return;
         }
 
-        if (seleccion == null || chofer == null) {
-            JOptionPane.showMessageDialog(this, "Selecciona un viaje y un chofer.");
+        if (seleccion == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un viaje");
             return;
         }
 
@@ -313,12 +321,11 @@ public class FrmOferta extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "No se pudo registrar la oferta, " + chofer.getNombres() + " ya ofertó a este viaje.");
                 return;
             }
-
+            
+            viajeActivo = seleccion;
             txtMonto.setText("");
-           cargarCombos();
+            cargarCombos();
             cboChofer.setSelectedIndex(-1);
-            cboFiltrarEstado.setSelectedItem("Todos");
-            cargarOfertas();
             JOptionPane.showMessageDialog(this, "Oferta registrada correctamente.");
 
         } catch (NumberFormatException ex) {
@@ -340,7 +347,7 @@ public class FrmOferta extends javax.swing.JFrame {
                 .getValueAt(filaModelo, 0)).intValue();
 
         try {
-         ofertaServicio.aceptar(ofertaId);
+            ofertaServicio.aceptar(ofertaId);
         } catch (IllegalArgumentException | IllegalStateException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
             cargarCombos();
@@ -352,22 +359,22 @@ public class FrmOferta extends javax.swing.JFrame {
         cargarOfertas();
     }//GEN-LAST:event_btnAceptarOfertaActionPerformed
 
-    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-         txtMonto.setText("");
-        cboChofer.setSelectedIndex(-1);
-        cboFiltrarEstado.setSelectedItem("Todos");        // TODO add your handling code here:
-    }//GEN-LAST:event_btnLimpiarActionPerformed
-
     private void cboViajesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboViajesActionPerformed
-    cboFiltrarEstado.setSelectedItem("Todos");
-       cargarOfertas();        // TODO add your handling code here:
+        if (!recargandoCombos) {
+            viajeActivo = (OpcionViajes) cboViajes.getSelectedItem();
+            cargarOfertas();
+        }
     }//GEN-LAST:event_cboViajesActionPerformed
 
-    private void cboFiltrarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboFiltrarEstadoActionPerformed
-       cboFiltrarEstado.getSelectedItem();
-       cargarOfertas();  
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboFiltrarEstadoActionPerformed
+    private void btnHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistorialActionPerformed
+        FrmHistorialOferta historial = new FrmHistorialOferta(viaje -> {
+            viajeActivo = viaje;
+            cargarCombos();
+        });
+
+        historial.setLocationRelativeTo(this);
+        historial.setVisible(true);
+    }//GEN-LAST:event_btnHistorialActionPerformed
 
     /**
      * @param args the command line arguments
@@ -397,16 +404,14 @@ public class FrmOferta extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptarOferta;
     private javax.swing.JButton btnCrearOferta;
-    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnHistorial;
     private javax.swing.JComboBox<OpcionUsuario> cboChofer;
-    private javax.swing.JComboBox<String> cboFiltrarEstado;
     private javax.swing.JComboBox<OpcionViajes> cboViajes;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lblFiltrarEstado;
     private javax.swing.JLabel lblMonto;
     private javax.swing.JLabel lblOfertas;
     private javax.swing.JTable tblOfertas;
