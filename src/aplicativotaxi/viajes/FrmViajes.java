@@ -100,13 +100,20 @@ public class FrmViajes extends javax.swing.JFrame {
         String texto = txtBuscarOrigen.getText().trim().toLowerCase(Locale.ROOT);
 
         Comparator<Viajes> orden = switch (opcion == null ? "ID" : opcion) {
-            case "Origen A-Z" ->
+            case "Id" ->
+                Comparator.comparingInt(Viajes::getId);
+            
+            case "Nombres A-Z" ->
                 Comparator.comparing(
                 viaje -> viaje.getPasajero().getNombres(),
                 String.CASE_INSENSITIVE_ORDER);
 
             case "Distancia de menor a mayor" ->
                 Comparator.comparingDouble(Viajes::getDistanciaKm);
+            
+            case "Estado del viaje" ->
+                Comparator.comparing(Viajes::getEstado)
+                 .thenComparingInt(Viajes::getId);
 
             default ->
                 Comparator.comparingInt(Viajes::getId);
@@ -540,7 +547,7 @@ public class FrmViajes extends javax.swing.JFrame {
         btnUltimo.setText("Último »");
         btnUltimo.addActionListener(this::btnUltimoActionPerformed);
 
-        cboOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Origen A-Z", "Destino A-Z" }));
+        cboOrdenar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Id", "Nombres A-Z", "Distancia de menor a mayor", "Estado del viaje" }));
         cboOrdenar.addActionListener(this::cboOrdenarActionPerformed);
 
         lblOrdenarPor.setText("Ordenar por");

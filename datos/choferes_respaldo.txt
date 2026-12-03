@@ -40,7 +40,6 @@ C2463;PABLO;FLORES;900100040;pablo.flores.c2463@example.com;true;4.6
 C2464;ANA;MENDOZA;900100041;ana.mendoza.c2464@example.com;true;4.7
 C2465;LUIS;MENDOZA;900100042;luis.mendoza.c2465@example.com;true;4.8
 C2466;MARIA;MENDOZA;900100043;maria.mendoza.c2466@example.com;true;4.9
-C2467;CARLOS;MENDOZA;900100044;carlos.mendoza.c2467@example.com;true;5.0
 C2468;SOFIA;MENDOZA;900100045;sofia.mendoza.c2468@example.com;true;4.0
 C2469;DIEGO;MENDOZA;900100046;diego.mendoza.c2469@example.com;true;4.1
 C2470;ELENA;MENDOZA;900100047;elena.mendoza.c2470@example.com;true;4.2
@@ -97,3 +96,4 @@ C2520;ELENA;NAVARRO;900100097;elena.navarro.c2520@example.com;true;4.8
 C2521;JORGE;NAVARRO;900100098;jorge.navarro.c2521@example.com;true;4.9
 C2522;VALERIA;NAVARRO;900100099;valeria.navarro.c2522@example.com;true;5.0
 C2523;PABLO;NAVARRO;900100100;pablo.navarro.c2523@example.com;true;4.0
+U2426PE;JESSY;ARROYO;933923912;arroyo@jessy.com;true;5.0
