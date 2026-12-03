@@ -23,9 +23,6 @@ public abstract class Usuario {
         this.rol = rol;
     }
            
-    public  boolean verificarContrasena(String clave){return true;};
-    public  boolean cambiarContrasena(String nueva){return true;};
-
     public String getCodigo() {
         return codigo;
     }

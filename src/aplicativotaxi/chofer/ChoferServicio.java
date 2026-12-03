@@ -1,6 +1,8 @@
 package aplicativotaxi.chofer;
 
 import aplicativotaxi.conexion.ConexionBD;
+import aplicativotaxi.enums.TipoVehiculo;
+import java.util.Arrays;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -81,8 +83,16 @@ public class ChoferServicio implements IChoferServicio {
                 ON DUPLICATE KEY UPDATE codigo = chofer.codigo
                 """;
 
+        String insertarVehiculo = """
+                INSERT INTO vehiculo (placa, chofer_codigo, marca, modelo, color, tipo)
+                SELECT ?, ?, ?, ?, ?, ?
+                WHERE NOT EXISTS (SELECT 1 FROM vehiculo WHERE chofer_codigo = ?)
+                """;
+
         try (PreparedStatement usuario = cn.prepareStatement(
-                ChoferDAO.INSERTAR + " ON DUPLICATE KEY UPDATE codigo = codigo"); PreparedStatement detalle = cn.prepareStatement(insertarDetalle)) {
+                     ChoferDAO.INSERTAR + " ON DUPLICATE KEY UPDATE codigo = codigo");
+             PreparedStatement detalle = cn.prepareStatement(insertarDetalle);
+             PreparedStatement vehiculo = cn.prepareStatement(insertarVehiculo)) {
             int numero = 0;
             for (String linea : Files.readAllLines(archivo, StandardCharsets.UTF_8)) {
                 numero++;
@@ -91,7 +101,7 @@ public class ChoferServicio implements IChoferServicio {
                 }
 
                 String[] datos = linea.split(";", -1);
-                if (datos.length != 7 || datos[0].isBlank() || datos[1].isBlank()
+                if ((datos.length != 7 && datos.length != 12) || datos[0].isBlank() || datos[1].isBlank()
                         || datos[2].isBlank() || datos[3].isBlank() || datos[4].isBlank()) {
                     throw new IOException("Formato de chofer inválido en la línea " + numero);
                 }
@@ -124,6 +134,25 @@ public class ChoferServicio implements IChoferServicio {
                 detalle.setObject(2, calificacion, java.sql.Types.DOUBLE);
                 detalle.setString(3, codigo);
                 detalle.executeUpdate();
+
+                if (datos.length == 12 && Arrays.stream(datos, 7, 12).anyMatch(campo -> !campo.isBlank())) {
+                    if (Arrays.stream(datos, 7, 12).anyMatch(String::isBlank)) {
+                        throw new IOException("Vehículo incompleto en la línea " + numero);
+                    }
+                    try {
+                        vehiculo.setString(1, datos[7].strip());
+                        vehiculo.setString(2, codigo);
+                        vehiculo.setString(3, datos[8].strip());
+                        vehiculo.setString(4, datos[9].strip());
+                        vehiculo.setString(5, datos[10].strip());
+                        vehiculo.setString(6, TipoVehiculo.valueOf(datos[11].strip()).name());
+                        vehiculo.setString(7, codigo);
+                        vehiculo.executeUpdate();
+                    } catch (SQLException | IllegalArgumentException ex) {
+                        throw new IOException("No se pudo importar el vehículo en la línea "
+                                + numero + ": " + ex.getMessage(), ex);
+                    }
+                }
             }
         }
     }
@@ -137,7 +166,7 @@ public class ChoferServicio implements IChoferServicio {
     }
 
     private void guardarTxt(List<Chofer> lista) throws IOException {
-        Path respaldo = archivo.resolveSibling("choferes_respaldo.txt");
+        Path respaldo = archivo.resolveSibling("choferes.txt");
         Files.createDirectories(respaldo.getParent());
         Path temporal = Files.createTempFile(archivo.getParent(), "choferes-", ".tmp");
         try {
@@ -145,15 +174,27 @@ public class ChoferServicio implements IChoferServicio {
             for (Chofer c : lista) {
                 Double calificacion = c.getCalificacion();
 
-                lineas.add(String.join(";",
-                        c.getCodigo(),
-                        c.getNombres(),
-                        c.getApellidos(),
-                        c.getTelefono(),
-                        c.getCorreo(),
-                        Boolean.toString(c.isDisponible()),
-                        calificacion == null ? "" : calificacion.toString()
-                ));
+                Vehiculo vehiculo = c.getVehiculo();
+                String[] campos = {
+                    c.getCodigo(),
+                    c.getNombres(),
+                    c.getApellidos(),
+                    c.getTelefono(),
+                    c.getCorreo(),
+                    Boolean.toString(c.isDisponible()),
+                    calificacion == null ? "" : calificacion.toString(),
+                    vehiculo == null ? "" : vehiculo.getPlaca(),
+                    vehiculo == null ? "" : vehiculo.getMarca(),
+                    vehiculo == null ? "" : vehiculo.getModelo(),
+                    vehiculo == null ? "" : vehiculo.getColor(),
+                    vehiculo == null ? "" : vehiculo.getTipo().name()
+                };
+                for (String campo : campos) {
+                    if (campo.contains(";") || campo.contains("\n") || campo.contains("\r")) {
+                        throw new IOException("Dato con separadores en el chofer " + c.getCodigo());
+                    }
+                }
+                lineas.add(String.join(";", campos));
             }
             Files.write(temporal, lineas, StandardCharsets.UTF_8);
             try {

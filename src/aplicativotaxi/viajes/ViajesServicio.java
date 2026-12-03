@@ -3,11 +3,14 @@ package aplicativotaxi.viajes;
 import aplicativotaxi.chofer.Chofer;
 import aplicativotaxi.conexion.ConexionBD;
 import aplicativotaxi.enums.EstadoViaje;
+import aplicativotaxi.records.ResumenViajes;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.SQLException;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -16,10 +19,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.Iterator;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.SequencedCollection;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -30,15 +37,19 @@ public class ViajesServicio implements IViajeServicio{
     private final ArrayList<Viajes> viajes = new ArrayList<>();
     private final ViajesDAO dao = new ViajesDAO();
     private final Path archivo = Path.of("datos",  "viajes.txt");
+    private static final Predicate<Viajes> ES_FINALIZADO
+        = viaje -> viaje.getEstado() == EstadoViaje.FINALIZADO;
 
     public ViajesServicio() {
-    try {
-        viajes.addAll(dao.listar());
-    } catch (SQLException ex) {
-        throw new IllegalStateException(
-                "No se pudieron cargar los viajes desde MySQL.", ex);
+        try {
+            importarTxtUnaVez();
+            viajes.addAll(dao.listar());
+        } catch (SQLException | IOException ex) {
+            throw new IllegalStateException(
+                    "No se pudieron cargar los viajes: " + ex.getMessage(), ex);
+        }
     }
-}
+
     private void sincronizarDesdeMySQL() throws SQLException, IOException {
         List<Viajes> lista = dao.listar();
 
@@ -105,10 +116,10 @@ public class ViajesServicio implements IViajeServicio{
                     completada = rs.getBoolean("completada");
                 }
 
-                if (!completada) {
+                if (!completada && Files.exists(archivo) && Files.size(archivo) > 0) {
                     importarTxt(cn);
                     try (PreparedStatement ps = cn.prepareStatement("""
-                            UPDATE control_importacion_usuario_pasajero SET completada = TRUE WHERE id = 1
+                            UPDATE control_importacion_tabla_viajes SET completada = TRUE WHERE id = 1
                             """)) {
                         ps.executeUpdate();
                     }
@@ -126,38 +137,62 @@ public class ViajesServicio implements IViajeServicio{
     }
     
     private void importarTxt(Connection cn) throws SQLException, IOException {
-        if (Files.notExists(archivo)) {
-            return;
-        }
+        String encabezado = "id;origen_id;destino_id;pasajero_codigo;chofer_codigo;"
+                + "estado;fecha_hora;tarifa;comision_app;distancia_km";
+        String sql = """
+                INSERT INTO viajes (id, origen_id, destino_id, pasajero_codigo,
+                    chofer_codigo, estado, fecha_hora, tarifa, comision_app, distancia_km)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE id = id
+                """;
 
-        try (PreparedStatement ps = cn.prepareStatement(
-                ViajesDAO.INSERTAR + " ON DUPLICATE KEY UPDATE codigo = codigo")) {
-            int numero = 0;
-            for (String linea : Files.readAllLines(archivo, StandardCharsets.UTF_8)) {
+        try (var lector = Files.newBufferedReader(archivo, StandardCharsets.UTF_8);
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            String primeraLinea = lector.readLine();
+            if (primeraLinea == null || !encabezado.equals(primeraLinea.replaceFirst("^\uFEFF", ""))) {
+                throw new IOException("Encabezado incorrecto en " + archivo);
+            }
+
+            int numero = 1;
+            String linea;
+            while ((linea = lector.readLine()) != null) {
                 numero++;
                 if (linea.isBlank()) {
                     continue;
                 }
 
-                String[] datos = linea.split(";", -1);
-                if ((datos.length != 5 && datos.length != 6)
-                        || datos[0].isBlank() || datos[1].isBlank() || datos[2].isBlank()
-                        || datos[3].isBlank() || datos[4].isBlank()) {
-                    throw new IOException("Formato de pasajero inválido en la línea " + numero);
+                String[] campos = linea.split(";", -1);
+                try {
+                    if (campos.length != 10) {
+                        throw new IllegalArgumentException("Se esperaban 10 columnas.");
+                    }
+                    int id = Integer.parseInt(campos[0]);
+                    if (id <= 0) {
+                        throw new IllegalArgumentException("El ID debe ser positivo.");
+                    }
+                    ps.setInt(1, id);
+                    ps.setLong(2, Long.parseLong(campos[1]));
+                    ps.setLong(3, Long.parseLong(campos[2]));
+                    ps.setString(4, campos[3].strip());
+                    ps.setString(5, campos[4].isBlank() ? null : campos[4].strip());
+                    ps.setString(6, EstadoViaje.valueOf(campos[5].strip()).name());
+                    ps.setObject(7, LocalDateTime.parse(campos[6].strip().replace(' ', 'T')));
+                    ps.setBigDecimal(8, decimalOpcional(campos[7]));
+                    ps.setBigDecimal(9, decimalOpcional(campos[8]));
+                    ps.setBigDecimal(10, new BigDecimal(campos[9].strip()));
+                    ps.executeUpdate();
+                } catch (SQLException | RuntimeException ex) {
+                    throw new IOException(archivo + ", línea " + numero + ": "
+                            + ex.getMessage(), ex);
                 }
-
-                ps.setString(1, datos[0].strip());
-                ps.setString(2, datos[1]);
-                ps.setString(3, datos[2]);
-                ps.setString(4, datos[3]);
-                ps.setString(5, datos[4]);
-                ps.setString(6, datos.length == 6 ? datos[5] : "");
-                ps.executeUpdate();
             }
         }
     }
-    
-    
+
+    private BigDecimal decimalOpcional(String texto) {
+        return texto.isBlank() ? null : new BigDecimal(texto.strip());
+    }
+
     private void refrescarTrasCambio() {
         try {
             sincronizarDesdeMySQL();
@@ -166,18 +201,6 @@ public class ViajesServicio implements IViajeServicio{
         }
     }
     
-    private void validarEditable(int id) {
-        Viajes actual = buscar(id);
-        if (actual == null) {
-            throw new IllegalStateException("El viaje no existe.");
-        }
-        EstadoViaje estado = actual.getEstado();
-        if (estado != EstadoViaje.PENDIENTE && estado != EstadoViaje.OFERTADO) {
-            throw new IllegalStateException(
-                    "Solo se puede modificar o eliminar un viaje PENDIENTE u OFERTADO.");
-        }
-    }
-
     @Override
     public void cambiarEstado(int idViaje, EstadoViaje nuevoEstado) {
         try {
@@ -313,6 +336,59 @@ public class ViajesServicio implements IViajeServicio{
         } catch (SQLException | IOException ex) {
             throw new IllegalStateException("No se pudieron recargar los viajes", ex);
         }
+    }
+
+    @Override
+    public List<Viajes> listarFinalizados() {
+    return viajes.stream()
+            .filter(ES_FINALIZADO)
+            .sorted(Comparator.comparingInt(Viajes::getId))
+            .toList();
+}
+
+    @Override
+    public List<Viajes> topPorTarifa(int cantidad) {
+    return viajes.stream()
+            .filter(ES_FINALIZADO)
+            .filter(viaje -> viaje.getTarifa() != null)
+            .sorted(Comparator.comparing(Viajes::getTarifa).reversed())
+            .limit(cantidad)
+            .toList();
+}
+
+    @Override
+    public ResumenViajes resumenFinalizados() {
+        List<Viajes> finalizados = listarFinalizados();
+
+        BigDecimal totalTarifas = finalizados.stream()
+                .map(Viajes::getTarifa)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal totalComisiones = finalizados.stream()
+                .map(Viajes::getComisionApp)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        double promedioKm = finalizados.stream()
+                .mapToDouble(Viajes::getDistanciaKm)
+                .average()
+                .orElse(0);
+
+        return new ResumenViajes(finalizados.size(), totalTarifas,
+                totalComisiones, promedioKm);
+    }
+
+    @Override
+    public Map<EstadoViaje, Long> contarPorEstado() {
+        Map<EstadoViaje, Long> conteo = new EnumMap<>(EstadoViaje.class);
+        for (EstadoViaje estado : EstadoViaje.values()) {
+            conteo.put(estado, 0L);
+        }
+        viajes.stream()
+                .collect(Collectors.groupingBy(Viajes::getEstado, Collectors.counting()))
+                .forEach(conteo::put);
+        return conteo;
     }
 
     

@@ -4,10 +4,9 @@ import aplicativotaxi.pasajero.FrmPasajeros;
 import aplicativotaxi.chofer.FrmChoferes;
 import aplicativotaxi.oferta.FrmOferta;
 import aplicativotaxi.viajes.FrmViajes;
-import java.awt.Image;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import javax.swing.ImageIcon;
+import aplicativotaxi.ubicacion.UbicacionServicio;
 import javax.swing.JFrame;
 
 /**
@@ -187,6 +186,12 @@ public class AplicativoTaxi extends javax.swing.JFrame {
         //</editor-fold>
 
         java.awt.EventQueue.invokeLater(() -> new AplicativoTaxi().setVisible(true));
+        try {
+            new UbicacionServicio();
+        } catch (IllegalStateException ex) {
+            javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage());
+            return;
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -2,7 +2,7 @@ package aplicativotaxi.ubicacion;
 
 /**
  *
- * @author Oliver Cavsa
+ * @author Jordan Arroyo
  */
 public record OpcionUbicacion(long id, Ubicacion ubicacion) {
     @Override

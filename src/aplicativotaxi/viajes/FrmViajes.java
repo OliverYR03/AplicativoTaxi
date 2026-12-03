@@ -9,8 +9,10 @@ import aplicativotaxi.pasajero.PasajeroServicio;
 import aplicativotaxi.records.OpcionDestino;
 import aplicativotaxi.records.OpcionOrigen;
 import aplicativotaxi.records.OpcionUsuario;
+import aplicativotaxi.records.ResumenViajes;
 import aplicativotaxi.ubicacion.Ubicacion;
 import aplicativotaxi.ubicacion.UbicacionServicio;
+import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -479,7 +481,10 @@ public class FrmViajes extends javax.swing.JFrame {
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
-        btnListar.setText("Listar");
+        btnListar.setBackground(new java.awt.Color(0, 90, 87));
+        btnListar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnListar.setForeground(new java.awt.Color(255, 255, 255));
+        btnListar.setText("Resumen Viajes");
         btnListar.addActionListener(this::btnListarActionPerformed);
 
         btnIniciar.setText("Iniciar");
@@ -504,9 +509,9 @@ public class FrmViajes extends javax.swing.JFrame {
                         .addComponent(btnFinalizar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(39, 39, 39)
                         .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 162, Short.MAX_VALUE)
-                        .addComponent(btnListar, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(37, 37, 37)
+                        .addGap(51, 51, 51)
+                        .addComponent(btnListar, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                         .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(32, 32, 32)
                         .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -520,12 +525,13 @@ public class FrmViajes extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnListar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnIniciar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btnCancelar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(btnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnListar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -905,15 +911,6 @@ public class FrmViajes extends javax.swing.JFrame {
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
-    private void btnListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListarActionPerformed
-        try {
-            aplicarFiltros();
-        } catch (IllegalStateException ex) {
-            ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, ex.getMessage());
-        }
-    }//GEN-LAST:event_btnListarActionPerformed
-
     private void btnPrimeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrimeroActionPerformed
         Viajes v = servicio.obtenerPrimero();
         if (v == null) {
@@ -1021,6 +1018,33 @@ public class FrmViajes extends javax.swing.JFrame {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         cambiarEstadoSeleccionado(EstadoViaje.CANCELADO, "Cancelar");
     }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void btnListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListarActionPerformed
+       try {
+            servicio.recargar();
+
+            List<Viajes> detalle = servicio.listar().stream()
+                    .sorted(Comparator.comparingInt(Viajes::getId))
+                    .toList();
+            ResumenViajes resumen = servicio.resumenFinalizados();
+
+            Path archivo = new ReporteViajesTxt().generar(
+                    detalle, servicio.topPorTarifa(5), resumen, servicio.contarPorEstado());
+
+            int abrir = JOptionPane.showConfirmDialog(this,
+                    "Reporte generado:\n" + archivo.toAbsolutePath()
+                    + "\n\nViajes finalizados: " + resumen.cantidad()
+                    + "\nTotal pagado por pasajeros: S/ " + resumen.totalPasajeros()
+                    + "\n\n¿Abrir el archivo?",
+                    "Reporte de viajes", JOptionPane.YES_NO_OPTION);
+
+            if (abrir == JOptionPane.YES_OPTION && java.awt.Desktop.isDesktopSupported()) {
+                java.awt.Desktop.getDesktop().open(archivo.toFile());
+            }
+        } catch (IllegalStateException | java.io.IOException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo generar el reporte: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_btnListarActionPerformed
 
     /**
      * @param args the command line arguments
